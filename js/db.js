@@ -2,7 +2,7 @@
 // Al entrar se carga en memoria (S) y cada cambio se guarda en una sola transacción.
 
 const CLINICAS = [
-  { id: 'demo', nombre: 'Clínica Veterinaria Demo' },
+  { id: 'demo', nombre: 'Clínica Veterinaria' },
   { id: 'nueva', nombre: 'Clínica Nueva sin datos' },
 ];
 

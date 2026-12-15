@@ -31,7 +31,7 @@ Vistas.ingreso = () => `<div class="ingreso">
       <p class="error" role="alert"></p>
       <button class="boton b-nar ancho">Ingresar</button>
       <button type="button" class="enlace" style="text-align:center" data-a="olvido">¿Olvidaste tu contraseña? Pide un nuevo acceso al administrador</button>
-      <p class="perfiles">Perfiles de acceso de prueba<br><button type="button" data-a="perfil" data-v="admin">Administrador</button> · <button type="button" data-a="perfil" data-v="veterinario">Veterinario</button> · <button type="button" data-a="perfil" data-v="recepcion">Recepción</button></p>
+      <p class="perfiles">.<br><button type="button" data-a="perfil" data-v="admin">Administrador</button> · <button type="button" data-a="perfil" data-v="veterinario">Veterinario</button> · <button type="button" data-a="perfil" data-v="recepcion">Recepción</button></p>
     </form></div></section></div>`;
 
 // ---------- Inicio ----------
