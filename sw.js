@@ -1,6 +1,6 @@
 // Guarda la aplicación para abrirla sin conexión.
 // Con internet siempre busca primero la versión publicada, así un despliegue nuevo se ve al recargar.
-const CACHE = 'vetcalc-hospital-2';
+const CACHE = 'vetcalc-hospital-3';
 const ARCHIVOS = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/fondo.js', 'js/iconos.js', 'js/calculos.js', 'js/util.js', 'js/db.js', 'js/datos.js', 'js/negocio.js', 'js/vistas.js', 'js/app.js',
   'fonts/inter-500.woff', 'fonts/inter-600.woff', 'fonts/inter-700.woff', 'fonts/source-sans-400.woff', 'fonts/source-sans-600.woff',

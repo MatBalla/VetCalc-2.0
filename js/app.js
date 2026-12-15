@@ -33,11 +33,12 @@ const ruta = () => { const [, m = 'inicio', id = ''] = location.hash.split('/');
 const ir = (r) => { if (location.hash === r) dibujar(); else location.hash = r; };
 let pendiente = false;
 let moduloActual = '';
+let apartadoActual = null;
 
 function dibujar() {
   pendiente = false;
   document.body.classList.toggle('en-ingreso', !yo);
-  if (!yo) { $('#app').innerHTML = Vistas.ingreso(); document.title = 'VetCalc Hospital'; moduloActual = ''; return; }
+  if (!yo) { $('#app').innerHTML = Vistas.ingreso(); document.title = 'VetCalc Hospital'; moduloActual = ''; apartadoActual = 'ingreso'; return; }
   let { m, id } = ruta();
   if (!Vistas[m] || m === 'ingreso' || !puede(m)) { m = 'inicio'; id = ''; history.replaceState(null, '', '#/inicio'); }
   const x = Vistas[m](id || undefined);
@@ -52,6 +53,8 @@ function dibujar() {
     <nav class="inferior" aria-label="Módulos">${abajo.map(link).join('')}</nav></div>`;
   document.title = `${x.tituloMovil || x.titulo} · VetCalc Hospital`;
   const clave = m + '/' + id;
+  const apartado = m === 'herramientas' ? clave : m;
+  if (apartado !== apartadoActual) { if (apartadoActual !== null) Fondo.cambiarTodos(); apartadoActual = apartado; }
   if (clave === moduloActual) window.scrollTo(0, arriba); else window.scrollTo(0, 0);
   moduloActual = clave;
   $$('.soap textarea').forEach(crecer);
