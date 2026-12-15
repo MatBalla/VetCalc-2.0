@@ -88,6 +88,8 @@ Desde ese momento cada `git push` publica la versión nueva.
 | `js/negocio.js` | Permisos, citas, inventario y cobros |
 | `js/vistas.js` | Pantallas |
 | `js/app.js` | Navegación, formularios y botones |
+| `js/fondo.js` | Animales del fondo y cada cuánto cambian |
 | `css/app.css` | Diseño |
+| `img/fondo/CREDITOS.md` | Autores de las fotos añadidas |
 | `sw.js` | Uso sin conexión |
 | `vercel.json` | Cabeceras de seguridad para Vercel |

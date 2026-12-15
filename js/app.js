@@ -36,6 +36,7 @@ let moduloActual = '';
 
 function dibujar() {
   pendiente = false;
+  document.body.classList.toggle('en-ingreso', !yo);
   if (!yo) { $('#app').innerHTML = Vistas.ingreso(); document.title = 'VetCalc Hospital'; moduloActual = ''; return; }
   let { m, id } = ruta();
   if (!Vistas[m] || m === 'ingreso' || !puede(m)) { m = 'inicio'; id = ''; history.replaceState(null, '', '#/inicio'); }
@@ -47,7 +48,7 @@ function dibujar() {
   const arriba = window.scrollY;
   $('#app').innerHTML = `<div class="app"><aside class="lateral"><a class="marca" href="#/inicio">${icono('huella')} VetCalc <span class="etq-h">Hospital</span></a><nav class="menu" aria-label="Módulos">${enlaces.map(link).join('')}</nav><button class="quien" data-a="cuenta"><img class="avatar" src="img/perro.webp" alt=""><span><b>${h(yo.nombre)}</b><span>${ROLES[yo.rol].nombre}</span></span></button></aside>
     <div class="cuerpo"><header class="barra"><a class="marca" href="#/inicio">${icono('huella')} VetCalc <span class="etq-h">Hospital</span></a><div class="crece titulos"><h1>${x.titulo}</h1><div class="sub">${x.sub}</div></div><div class="buscador">${icono('buscar')}<input type="search" id="global" placeholder="Buscar paciente${puede('inventario') ? ' o producto' : ''}" aria-label="Buscar en el sistema" autocomplete="off"><div class="hallazgos" id="hallazgos" hidden></div></div><button class="pildora" data-a="cuenta">${icono('usuario')} ${ROLES[yo.rol].nombre}</button></header>
-    <main class="decorado" id="principal" tabindex="-1">${x.volver ? `<a class="volver" href="${x.volver[0]}">${icono('atras')} ${x.volver[1]}</a>` : ''}${x.sinTitulo || x.tituloMovil === '' ? '' : `<div class="titulo-movil"><h1>${x.tituloMovil || x.titulo}</h1><div class="sub">${x.sub}</div></div>`}${x.html}</main></div>
+    <main id="principal" tabindex="-1">${x.volver ? `<a class="volver" href="${x.volver[0]}">${icono('atras')} ${x.volver[1]}</a>` : ''}${x.sinTitulo || x.tituloMovil === '' ? '' : `<div class="titulo-movil"><h1>${x.tituloMovil || x.titulo}</h1><div class="sub">${x.sub}</div></div>`}${x.html}</main></div>
     <nav class="inferior" aria-label="Módulos">${abajo.map(link).join('')}</nav></div>`;
   document.title = `${x.tituloMovil || x.titulo} · VetCalc Hospital`;
   const clave = m + '/' + id;

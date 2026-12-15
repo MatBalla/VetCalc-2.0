@@ -22,7 +22,7 @@ const Vistas = {};
 // ---------- Ingreso ----------
 Vistas.ingreso = () => `<div class="ingreso">
   <section class="portada"><div class="marca">${icono('huella')} VetCalc Hospital</div><p>Agenda, historia clínica, inventario y caja de la clínica veterinaria en un solo sistema.</p><img src="img/perro.webp" alt=""></section>
-  <section class="acceso decorado"><div class="ficha">
+  <section class="acceso"><div class="ficha">
     <form class="tarjeta" data-f="ingresar">
       <div class="cabeza"><div class="redondo">${icono('huella')}</div><h1>VetCalc <span class="cel">Hospital</span></h1><p class="suave">Inicia sesión para continuar</p></div>
       ${campo('Clínica', `<select name="clinica">${opciones(CLINICAS.map((c) => [c.id, c.nombre]), localStorageLeer('clinica'))}</select>`)}
